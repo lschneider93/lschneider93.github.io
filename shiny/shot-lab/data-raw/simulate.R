@@ -14,19 +14,24 @@ DIR   <- c(team1 = 1, team2 = -1)             # team1 hits toward larger y
 THIRD_DRIVE <- c(A = 0.35, B = 0.60, C = 0.45, D = 0.25)   # chance the third shot is a drive
 SPEEDUP     <- c(A = 0.10, B = 0.20, C = 0.14, D = 0.08)   # chance to speed up a dink
 
-# Per shot type: launch angle range (degrees) and how deep past the net it is aimed (ft).
+# Per shot type: how far over the net the hitter means to send it (mean and
+# spread, ft) and how deep past the net it is aimed (ft). A ball aimed too low
+# by chance is a net fault, so the spread sets how often each shot misses.
 SPEC <- list(
-  serve    = list(angle = c(10, 16),  depth = c(13, 21)),
-  return   = list(angle = c(14, 22),  depth = c(14, 21)),
-  drive    = list(angle = c(4, 9),    depth = c(12, 20)),
-  drop     = list(angle = c(22, 34),  depth = c(1.5, 6.5)),
-  reset    = list(angle = c(20, 32),  depth = c(1.5, 6.5)),
-  dink     = list(angle = c(22, 38),  depth = c(1.5, 6.5)),
-  volley   = list(angle = c(-2, 8),   depth = c(7, 17)),
-  speedup  = list(angle = c(2, 8),    depth = c(9, 15)),
-  lob      = list(angle = c(40, 52),  depth = c(17, 21.5)),
-  overhead = list(angle = c(-12, -4), depth = c(10, 19))
+  serve    = list(clear = c(1.5, 0.6),  depth = c(14, 21)),
+  return   = list(clear = c(2.3, 0.8),  depth = c(14, 21)),
+  drive    = list(clear = c(0.7, 0.42), depth = c(13, 21)),
+  drop     = list(clear = c(1.1, 0.6),  depth = c(2, 7.5)),
+  reset    = list(clear = c(1.1, 0.6),  depth = c(2, 7.5)),
+  dink     = list(clear = c(0.8, 0.38), depth = c(1.5, 7)),
+  volley   = list(clear = c(0.8, 0.45), depth = c(8, 19)),
+  speedup  = list(clear = c(0.55, 0.4), depth = c(10, 19)),
+  lob      = list(clear = c(7, 1.5),    depth = c(17, 21.5)),
+  overhead = list(clear = c(1.6, 0.8),  depth = c(10, 20))
 )
+# Steepest launch angle (degrees) a player would use for each shot.
+MAX_ANGLE <- c(serve = 20, return = 26, drive = 16, drop = 30, reset = 32, dink = 36,
+               volley = 22, speedup = 20, lob = 52, overhead = 10)
 # Chance the other team cannot get a good shot back.
 PUTAWAY <- c(serve = 0.01, return = 0.01, drive = 0.05, drop = 0.01, reset = 0.01, dink = 0.01,
              volley = 0.12, speedup = 0.18, lob = 0.03, overhead = 0.55)
@@ -38,16 +43,30 @@ pick  <- function(p) sample(names(p), 1, prob = p)
 # Hit one shot: aim, add human error, fly it, and judge it.
 hit <- function(type, hx, hy, hz, dir, target_x = NULL) {
   sp    <- SPEC[[type]]
-  angle <- runif(1, sp$angle[1], sp$angle[2])
   depth <- runif(1, sp$depth[1], sp$depth[2])
-  tx <- if (is.null(target_x)) runif(1, 2.5, 17.5) else target_x
+  tx <- if (is.null(target_x)) runif(1, 2, 18) else target_x
   ty <- NET_Y + dir * depth
   dist  <- sqrt((tx - hx)^2 + (ty - hy)^2)
+  # Launch angle for the arc from the paddle, over the net at the height the
+  # hitter meant, down to the target (no-drag arc; drag is added in the flight).
+  fr <- abs(NET_Y - hy) / abs(ty - hy)
+  dn <- fr * dist
+  zn <- net_height(hx + fr * (tx - hx)) + rnorm(1, sp$clear[1], sp$clear[2])
+  tana <- (zn - hz * (1 - dn^2 / dist^2)) / (dn * (1 - dn / dist))
+  # Nobody can loop a ball that steeply on purpose. Past the steepest arc for
+  # this shot, keep the height over the net and let the ball land deeper.
+  cap <- tan(MAX_ANGLE[[type]] * pi / 180)
+  k   <- hz + dn * cap - zn                   # room under the capped line at the net
+  if (tana > cap && k > 0.3) {                # (a hitter very close to the net has to lift it)
+    tana <- cap
+    far  <- (tana * dn^2 + sqrt(tana^2 * dn^4 + 4 * k * hz * dn^2)) / (2 * k)
+    tx <- hx + (tx - hx) * far / dist; ty <- hy + (ty - hy) * far / dist; dist <- far
+  }
+  angle <- atan(tana) * 180 / pi
   speed <- min(solve_speed(dist, angle, hz), 95)        # nobody hits harder than about 65 mph
-  err   <- if (type == "serve") c(0.02, 1.5, 1.0) else c(0.035, 2.4, 1.6)
+  err   <- if (type == "serve") c(0.025, 2) else c(0.04, 3)
   speed <- speed * rnorm(1, 1, err[1])
   head  <- atan2(ty - hy, tx - hx) + rnorm(1, 0, err[2]) * pi / 180
-  angle <- angle + rnorm(1, 0, err[3])
   f <- fly(hx, hy, hz, head, speed, angle, probe_y = NET_Y + dir * (KITCHEN + 0.5))
   inside <- f$land_x >= 0 && f$land_x <= COURT_W && f$land_y >= 0 && f$land_y <= COURT_L &&
             (f$land_y - NET_Y) * dir > 0

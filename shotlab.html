@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shot Lab | Logan Schneider</title>
+  <meta name="description" content="An R Shiny app about pickleball shot selection. Pick a spot on the court and see what players chose, how the ball flew, and how the rally turned out.">
+  <link rel="canonical" href="https://lschneider93.github.io/shotlab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shot Lab | Logan Schneider">
+  <meta property="og:description" content="An R Shiny app about pickleball shot selection. Pick a spot on the court and see what players chose, how the ball flew, and how the rally turned out.">
+  <meta property="og:url" content="https://lschneider93.github.io/shotlab.html">
+  <meta property="og:image" content="https://lschneider93.github.io/assets/img/og-image.png">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=20261118">
+  <style>
+    .sl-stage{position:relative;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:#0B1220;margin:1.25rem 0}
+    .sl-stage img{display:block;width:100%;height:auto;opacity:.45}
+    .sl-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:1rem;text-align:center}
+    .sl-start p{margin:0;max-width:34ch;color:#F1F5F9;font-size:var(--fs-small);line-height:var(--lh-ui)}
+    .sl-stage iframe{display:block;width:100%;height:min(1500px,88vh);min-height:640px;border:0}
+    .sl-wide{max-width:1320px}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main"></nav>
+<main id="main">
+<section class="page-hero net-host"><div class="container">
+  <p class="eyebrow">Shot Lab · R Shiny · Synthetic match</p>
+  <h1>What shot would you <em>hit from here?</em></h1>
+  <p class="lede">Pick a spot on the court. See what players chose from there, how the ball flew, and how the rally turned out.</p>
+</div></section>
+
+<div class="container prose sl-wide">
+
+  <p class="note"><strong>Synthetic data.</strong> I simulated this match: 150 rallies and 1,151 shots, with each ball's flight worked out from gravity and air drag. Real match data will replace it.</p>
+
+  <div class="sl-stage" id="sl-stage">
+    <img src="assets/img/shotlab-poster.jpg?v=20261118" alt="The Shot Lab app: a court seen from above with shot lines, and the same shots seen from the side as arcs over the net" width="1400" height="860">
+    <div class="sl-start">
+      <button type="button" class="btn btn-primary" id="sl-go">Start the app</button>
+      <p>It runs R inside your browser. The first start takes 20 to 60 seconds. Best on a laptop or desktop.</p>
+    </div>
+  </div>
+  <noscript><p class="note">The app needs JavaScript. The picture above shows what it looks like.</p></noscript>
+
+  <h2>What you can do</h2>
+  <ul>
+    <li><strong>Start with a question.</strong> Third shot, drive or drop? How high over the net? Where do dinks go? Does the lob work?</li>
+    <li><strong>See the ball from three sides.</strong> From above, from the side with the net at its real height, and in 3D. Drag the 3D court to turn it.</li>
+    <li><strong>Read the answer.</strong> How often each shot was chosen, how far it cleared the net, how often it missed, and how often the hitting team won the rally.</li>
+    <li><strong>Replay one rally.</strong> Step through it shot by shot.</li>
+  </ul>
+
+  <details class="how">
+    <summary>How this was made</summary>
+    <div class="how-body">
+      <p>The app is written in R with Shiny, ggplot2, and plotly. It is exported with shinylive, so it runs in your browser with no server.</p>
+      <p>The match is simulated. Each rally follows the usual order: serve, return, third shot, then dinks, volleys, resets, speed-ups, lobs, and overheads until someone misses. Each of the four players has slightly different habits, so there is something to find.</p>
+      <p>Each ball's path comes from physics: gravity plus air drag on a pickleball, with the net at 34 inches in the middle and 36 inches at the sidelines. The model has no spin, so real drives and drops will look a little different.</p>
+      <p>The data has one row per shot, in the same shape a real match export can fill. The <a href="playground.html">Playground</a> shows real serves and returns I labeled by hand.</p>
+      <p><a href="https://github.com/lschneider93/lschneider93.github.io/tree/main/shiny/shot-lab">Read the R code</a>.</p>
+    </div>
+  </details>
+
+</div>
+</main>
+<footer></footer>
+<script src="js/site.js"></script>
+<script src="js/network.js?v=20261117" defer></script>
+<script>
+  document.getElementById('sl-go').addEventListener('click', function () {
+    var stage = document.getElementById('sl-stage');
+    var frame = document.createElement('iframe');
+    frame.src = 'apps/shot-lab/index.html';
+    frame.title = 'Shot Lab app';
+    stage.innerHTML = '';
+    stage.appendChild(frame);
+    frame.focus();
+  });
+</script>
+</body>
+</html>

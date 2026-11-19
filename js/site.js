@@ -43,6 +43,7 @@
         '</li>' +
         '<li><a href="' + u('lab.html') + '"' + current('lab.html') + '>Stats Lab</a></li>' +
         '<li><a href="' + u('playground.html') + '"' + current('playground.html') + '>Playground</a></li>' +
+        '<li><a href="' + u('shotlab.html') + '"' + current('shotlab.html') + '>Shot Lab</a></li>' +
         '<li><a href="' + u('index.html#about') + '">About</a></li>' +
         '<li><a href="' + u('resume.pdf') + '" target="_blank" rel="noopener">Resume</a></li>' +
         '<li><a href="' + u('index.html#contact') + '">Contact</a></li>' +
@@ -59,6 +60,7 @@
         '<a href="' + u('index.html#projects') + '">Work</a>' +
         '<a href="' + u('lab.html') + '">Stats Lab</a>' +
         '<a href="' + u('playground.html') + '">Playground</a>' +
+        '<a href="' + u('shotlab.html') + '">Shot Lab</a>' +
         '<a href="' + u('resume.pdf') + '" target="_blank" rel="noopener">Resume</a>' +
         '<a href="https://github.com/lschneider93" target="_blank" rel="noopener">GitHub</a>' +
         '<a href="https://www.linkedin.com/in/logan-schneider-a2a740b6/" target="_blank" rel="noopener">LinkedIn</a>' +

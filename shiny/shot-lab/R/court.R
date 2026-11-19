@@ -56,7 +56,7 @@ court_top <- function() {
     annotate("text", x = COURT_W + 0.9, y = NET_Y, label = "net", colour = INK_DIM, angle = 90, size = 4),
     coord_fixed(xlim = c(-2, COURT_W + 2), ylim = c(-3, COURT_L + 3), expand = FALSE),
     theme_lab(),
-    theme(axis.text = element_blank(), axis.title = element_blank(), panel.grid = element_blank())
+    theme(axis.text = element_blank(), axis.title = element_blank(), panel.grid.major = element_blank())
   )
 }
 

@@ -1,6 +1,7 @@
 # Shot Lab: what shot would you hit from here?
 # Pick where on the court a shot was hit from, then see what players chose,
 # how the ball flew, and how the rally turned out.
+# It opens on the first question: third shot, drive or drop.
 # The data is synthetic (data-raw/simulate.R). A real match export with the
 # same columns can replace data/shots.csv.
 # Files in R/ (flight.R, court.R) are loaded by Shiny automatically.
@@ -37,8 +38,8 @@ ui <- page_sidebar(
     hr(),
     p(class = "fw-bold mb-1", "Or set your own"),
     selectInput("zone", "Hit from", c("Anywhere" = "all", ZONES)),
-    selectInput("shot_n", "Shot in the rally", c("Any" = "all", "Serve (1st)" = "1", "Return (2nd)" = "2", "Third shot" = "3", "Fourth or later" = "4+")),
-    checkboxGroupInput("types", "Shot type", choices = setNames(names(TYPE_LABEL), TYPE_LABEL), selected = names(TYPE_LABEL)),
+    selectInput("shot_n", "Shot in the rally", c("Any" = "all", "Serve (1st)" = "1", "Return (2nd)" = "2", "Third shot" = "3", "Fourth or later" = "4+"), selected = "3"),
+    checkboxGroupInput("types", "Shot type", choices = setNames(names(TYPE_LABEL), TYPE_LABEL), selected = c("drive", "drop")),
     selectInput("player", "Player", c("All four" = "all", setNames(LETTERS[1:4], paste("Player", LETTERS[1:4])))),
     hr(),
     p(class = "fw-bold mb-1", "Or replay one rally"),
@@ -109,7 +110,7 @@ server <- function(input, output, session) {
     d <- picked()
     if (nrow(d) > MAX_DRAWN) d <- d[sort(sample(nrow(d), MAX_DRAWN)), ]
     p <- shot_paths(d)
-    p$family <- d$family[p$shot]; p$id <- d$id[p$shot]; p$latest <- d$shot_n[p$shot] == max(d$shot_n, 0)
+    p$family <- d$family[p$shot]; p$id <- d$id[p$shot]
     list(shots = d, paths = p)
   })
 
@@ -126,7 +127,11 @@ server <- function(input, output, session) {
     p + geom_segment(data = d, aes(hit_x, hit_y, xend = land_x, yend = land_y, colour = family), alpha = alpha(nrow(d)), linewidth = 0.6) +
       geom_point(data = d, aes(land_x, land_y, colour = family, shape = outcome %in% c("net", "out")), size = 2.2, alpha = 0.9) +
       scale_colour_manual(values = FAMILY_COL, drop = TRUE) +
-      scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 4), labels = c(`FALSE` = "Landed in", `TRUE` = "Net or out"), drop = FALSE)
+      scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 4), labels = c(`FALSE` = "Landed in", `TRUE` = "Net or out"), drop = FALSE) +
+      guides(shape = guide_legend(override.aes = list(colour = INK))) +
+      theme(legend.box = "vertical", legend.spacing.y = unit(0, "pt")) +
+      # In a replay, ring where the latest shot landed.
+      (if (replay()) geom_point(data = d[nrow(d), ], aes(land_x, land_y), shape = 21, size = 6, stroke = 1.2, colour = INK_BRIGHT, fill = NA))
   }, bg = SURFACE)
 
   output$side <- renderPlot({
@@ -154,12 +159,12 @@ server <- function(input, output, session) {
       fig <- fig |> add_trace(data = gap, x = ~x, y = ~y, z = ~z, type = "scatter3d", mode = "lines", name = f,
                               line = list(color = FAMILY_COL[[f]], width = 3), opacity = alpha(nrow(g$shots)), hoverinfo = "name")
     }
-    axis <- function(title, range) list(title = title, range = range, color = INK_DIM, gridcolor = GRID, backgroundcolor = SURFACE, showbackground = TRUE, zeroline = FALSE)
+    axis <- function(title, range, ticks = FALSE) list(title = title, range = range, showticklabels = ticks, color = INK_DIM, gridcolor = GRID, backgroundcolor = SURFACE, showbackground = TRUE, zeroline = FALSE)
     fig |> layout(paper_bgcolor = SURFACE, font = list(color = INK), margin = list(l = 0, r = 0, t = 0, b = 0),
                   legend = list(orientation = "h"),
                   scene = list(aspectmode = "data", xaxis = axis("", c(-2, 22)), yaxis = axis("", c(-3, 47)),
-                               zaxis = axis("ft", c(0, max(10, ceiling(max(pa$z, 0))))),
-                               camera = list(eye = list(x = 1.9, y = -0.6, z = 0.7)))) |>
+                               zaxis = axis("ft", c(0, max(10, ceiling(max(pa$z, 0)))), ticks = TRUE),
+                               camera = list(eye = list(x = 1.75, y = -0.55, z = 0.6)))) |>
       config(displayModeBar = FALSE)
   })
   camera <- function(x, y, z) plotlyProxy("space", session) |> plotlyProxyInvoke("relayout", list(scene.camera = list(eye = list(x = x, y = y, z = z))))

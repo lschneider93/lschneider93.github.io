@@ -11,7 +11,8 @@
     ['snow', 'Utah snowpack', 'projects/rsnodas.html'],
     ['water', 'Water dashboard', 'water.html'],
     ['bike', 'Citi Bike', 'citibike.html'],
-    ['lab', 'Stats Lab', 'lab.html']
+    ['lab', 'Stats Lab', 'lab.html'],
+    ['shot', 'Shot Lab', 'shotlab.html']
   ];
   var ROWS = [
     ['Statistics'],
@@ -27,9 +28,9 @@
     ['Data work'],
     ['Data quality checks', 'cancer pickle water bike'],
     ['Data pipelines', 'cancer pickle bike'],
-    ['Dashboards and charts', 'cancer pickle water bike lab'],
+    ['Dashboards and charts', 'cancer pickle water bike lab shot'],
     ['Tools'],
-    ['R', 'cancer snow'],
+    ['R', 'cancer snow shot'],
     ['Python', 'pickle bike'],
     ['SQL', 'bike'],
     ['JavaScript', 'water bike lab']

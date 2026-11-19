@@ -129,7 +129,7 @@ nav.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 2rem
 .logo{font-family:var(--serif);font-weight:700;font-size:var(--fs-h3);color:var(--text-bright);letter-spacing:-0.02em}
 .logo span{color:var(--accent)}
 .nav-links{list-style:none;display:flex;gap:1.5rem;align-items:center}
-.nav-links a{color:var(--text-dim);font-size:var(--fs-small);font-weight:600;letter-spacing:.01em}
+.nav-links a{color:var(--text-dim);font-size:var(--fs-small);font-weight:600;letter-spacing:.01em;white-space:nowrap}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--accent)}
 .nav-right{display:flex;align-items:center;gap:.6rem}
 .nav-toggle{display:none;background:none;border:1px solid var(--border-strong);border-radius:8px;color:var(--text-bright);padding:.4rem .6rem;font-size:var(--fs-body);cursor:pointer;line-height:1}
@@ -494,7 +494,9 @@ th[aria-sort="descending"] .th-sort::after{content:" \25BE"}
   .process-grid{grid-template-columns:repeat(2,1fr)}
   .small-multiples{grid-template-columns:repeat(2,1fr)}
 }
+@media (min-width:781px) and (max-width:860px){.nav-links{gap:.55rem}.nav-links a{font-size:var(--fs-meta)}}
 @media (max-width:900px){
+  .nav-links{gap:.95rem}
   .two-col,.dash-grid-2{grid-template-columns:1fr}
 }
 @media (max-width:780px){
