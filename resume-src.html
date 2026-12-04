@@ -9,7 +9,7 @@
      line one, position and location on line two, then action-verb bullets. */
   @page { size: Letter; margin: 0.5in; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.15; color: #000; }
+  body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.12; color: #000; }
   a { color: #1A3F7A; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
   header { text-align: center; margin-bottom: 7pt; }
   h1 { font-size: 16pt; font-weight: 700; margin-bottom: 2pt; }
@@ -24,6 +24,7 @@
   ul { margin: 1pt 0 0 0.35in; }
   li { padding-left: 2pt; }
   ul.plain { margin-top: 0; }
+  .summary { margin: 0 0 2pt; }
 </style>
 </head>
 <body>
@@ -47,62 +48,63 @@
   <div class="line"><span class="role">Bachelor of Science, Mathematics and Statistics; Minor in Russian</span><span>Logan, UT</span></div>
 </div>
 
-<h2>Experience</h2>
+<h2>Professional Experience</h2>
 
 <div class="entry">
   <div class="line"><span class="org">Myriad Genetics</span><span>Jul 2022-Oct 2025</span></div>
   <div class="line"><span class="role">Biostatistician I</span><span>Salt Lake City, UT</span></div>
   <ul>
-    <li>Analyzed cancer and genetic testing data with survival, logistic, and mixed-effects models in R, from sample size planning through the final report.</li>
-    <li>Co-authored a 2025 study in <i>Obstetrics and Gynecology</i> (<a href="https://pubmed.ncbi.nlm.nih.gov/39637387/">PubMed</a>) of 2,469 patients: genetic testing rose from 16.0% to 34.2% after provider education.</li>
-    <li>Verified other statisticians' analyses by reproducing their results and checking model assumptions, so findings were manuscript ready.</li>
-    <li>Calculated sample sizes for planned studies at 80 to 95% power, so teams knew how many patients were needed before starting.</li>
-    <li>Built R workflows with data quality checks that caught duplicate records and inconsistent values before modeling.</li>
-    <li>Presented methods, results, and limitations to clinicians, lab scientists, and researchers.</li>
+    <li>Conducted statistical analyses for cancer and genetic testing studies using survival analysis, logistic regression, and mixed-effects models in R.</li>
+    <li>Authored statistical analysis plans and collaborated on study protocols, adapting a pre-post analysis to use conditional logistic regression stratified by site.</li>
+    <li>Compared sample size requirements across statistical methods, helping researchers weigh methodological benefits against enrollment and resource needs.</li>
+    <li>Independently programmed validation analyses in R, checking model assumptions and reconciling discrepancies in analysis populations and results with colleagues.</li>
+    <li>Built R workflows that detected duplicate records and inconsistent values in clinical datasets before statistical modeling.</li>
+    <li>Co-authored a 2025 <i>Obstetrics &amp; Gynecology</i> study (<a href="https://pubmed.ncbi.nlm.nih.gov/39637387/">PubMed</a>) of 2,469 guideline-eligible patients, reporting increased genetic testing completion from 16.0% to 34.2%.</li>
+    <li>Wrote scientific study reports and presented statistical methods, findings, and limitations to clinicians, study teams, and researchers.</li>
   </ul>
 </div>
 
 <div class="entry">
   <div class="line"><span class="org">Utah State University</span><span>Aug 2020-Aug 2022</span></div>
-  <div class="line"><span class="role">Graduate Instructor and Statistics Advisor</span><span>Logan, UT</span></div>
+  <div class="line"><span class="role">Graduate Student Instructor and Statistical Advisor</span><span>Logan, UT</span></div>
   <ul>
-    <li>Taught Statistics and Calculus I to classes of 30 to 50 students.</li>
-    <li>Advised graduate students on statistical methods, charts, and reporting results for their research.</li>
+    <li>Taught undergraduate Statistics and Calculus I to classes of 30-50 students.</li>
+    <li>Advised a doctoral student on statistical method selection, data visualization, and reporting results.</li>
   </ul>
 </div>
 
 <h2>Projects</h2>
 
 <div class="entry">
-  <div class="line"><span><span class="org">Pickleball Video Analytics</span> (<a href="https://lschneider93.github.io/projects/pickleball.html">case study</a>)</span><span>Jan 2026-Present</span></div>
+  <div class="line"><span><span class="org">Statistical Power and Sample Size Tools</span></span><span>2026</span></div>
   <ul>
-    <li>Built computer vision models in Python (YOLO, Kalman filtering) that find the ball, players, and court in match video; the court is located within 1 foot on 97% of checks.</li>
-    <li>Labeled 1,029 shots from a pro match by hand and published an <a href="https://lschneider93.github.io/playground.html">interactive serve and return explorer</a>.</li>
+    <li>Built <a href="https://lschneider93.github.io/lab.html">power and sample size calculators</a> for Cox regression, logistic regression, and AUC, with worked examples from published cancer studies.</li>
   </ul>
 </div>
 
 <div class="entry">
   <div class="line"><span><span class="org">rsnodas R Package, M.S. Thesis</span> (<a href="https://github.com/lschneider93/rsnodas">GitHub</a>)</span><span>Jan 2021-Aug 2022</span></div>
   <ul>
-    <li>Built and published an R package that blends about 100 snow stations with a national grid to map snow water across Utah at 1 km resolution.</li>
+    <li>Developed and published an R package combining data from approximately 100 snow stations with a national grid to map snow water equivalent across Utah at 1 km resolution.</li>
+    <li>Fit generalized additive models to station data and validated the maps with 10-fold cross-validation.</li>
+    <li>Packaged the workflow in eight functions, from data download to model fitting and raster blending.</li>
   </ul>
 </div>
 
 <div class="entry">
-  <div class="line"><span><span class="org">Data Dashboards and Stats Lab</span></span><span>2026</span></div>
+  <div class="line"><span><span class="org">Pickleball Video Analytics, Personal Project</span> (<a href="https://lschneider93.github.io/projects/pickleball.html">case study</a>)</span><span>Jan 2026-Present</span></div>
   <ul>
-    <li>Built a DuckDB pipeline that checked 45.6M <a href="https://lschneider93.github.io/citibike.html">Citi Bike trips</a>, with a written rule for every row removed.</li>
-    <li>Ranked every <a href="https://lschneider93.github.io/water.html">Utah streamgage</a> live against up to 131 years of USGS records.</li>
-    <li>Built <a href="https://lschneider93.github.io/lab.html">power and sample size calculators</a> for Cox regression, logistic regression, and AUC.</li>
+    <li>Built a Python computer vision pipeline that detects the ball, players, and court in match video.</li>
   </ul>
 </div>
 
-<h2>Technical Skills</h2>
+<h2>Skills and Interests</h2>
 
 <ul class="plain">
-  <li><b>Statistics:</b> survival analysis, logistic regression, mixed-effects models, power and sample size, spatial modeling</li>
-  <li><b>Programming:</b> R, Python, SQL, SAS, Git</li>
+  <li><b>Statistical methods:</b> survival analysis (Cox regression), logistic and conditional logistic regression, mixed-effects models, power and sample size analysis</li>
+  <li><b>Programming and tools:</b> R, Python, SQL, SAS, R Markdown, Git</li>
   <li><b>Languages:</b> English (native), Russian (fluent)</li>
+  <li><b>Interests:</b> Pickleball, hiking, cooking, reading</li>
 </ul>
 
 </body>
