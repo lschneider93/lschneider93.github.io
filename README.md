@@ -15,7 +15,7 @@ Personal portfolio of **Logan Schneider**, data scientist and biostatistician.
 - `js/site.js`: the shared nav and footer (injected on every page, so they cannot drift), theme toggle
 - `js/network.js`: the interactive point-and-link background behind page headers
 - `assets/`: images and demo videos
-- `resume.pdf`: current resume (generated from `resume-src.html`)
+- `resume.pdf`: current resume (`resume-src.html` is an older HTML version, not the source of this PDF)
 
 ## Tech notes
 
